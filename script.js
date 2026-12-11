@@ -1,94 +1,76 @@
-const dialog = document.querySelector('.lightbox');
-const enlarged = dialog.querySelector('.enlarged');
-const caption = dialog.querySelector('#image-caption');
-const count = dialog.querySelector('.image-count');
-let items = [];
-let current = 0;
-let opener;
+const galleryControls = document.querySelector('#gallery-controls');
 
-function showImage(index) {
-  current = (index + items.length) % items.length;
-  const item = items[current];
-  dialog.classList.toggle('landscape-dialog', item.dataset.landscape === 'true');
-  enlarged.src = item.href;
-  enlarged.alt = item.dataset.caption;
-  caption.textContent = item.dataset.caption;
-  count.textContent = `${current + 1} / ${items.length}`;
+document.querySelectorAll('[data-screenshot-gallery]').forEach(gallery => {
+  const slides = [...gallery.querySelectorAll('figure')];
+  const interfaceElements = galleryControls.content.cloneNode(true);
+  const stage = interfaceElements.querySelector('.gallery-stage');
+  const controls = stage.querySelector('.gallery-controls');
+  const count = interfaceElements.querySelector('.gallery-count');
+  const status = interfaceElements.querySelector('.gallery-status');
+  let current = 0;
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, position) => {
+      slide.hidden = position !== current;
+    });
+    count.textContent = `${current + 1} / ${slides.length}`;
+    status.textContent = `${slides[current].querySelector('figcaption').textContent}, ${current + 1} of ${slides.length}`;
+  }
+
+  controls.querySelector('.gallery-previous').addEventListener('click', () => showSlide(current - 1));
+  controls.querySelector('.gallery-next').addEventListener('click', () => showSlide(current + 1));
+  controls.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showSlide(current + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+
+  gallery.classList.add('is-carousel');
+  showSlide(0);
+  stage.prepend(...slides);
+  gallery.append(interfaceElements);
+});
+
+const chart = document.querySelector('.profile-chart');
+const segmentButtons = [...chart.querySelectorAll('button[data-segment]')];
+let hoveredSegment = '';
+let focusedSegment = '';
+let selectedSegment = '';
+
+function highlightSegment() {
+  chart.dataset.highlight = hoveredSegment || focusedSegment || selectedSegment;
 }
 
-document.querySelectorAll('[data-gallery]').forEach(link => {
-  link.addEventListener('click', event => {
-    // Keep ordinary links as a fallback and preserve open-in-new-tab gestures.
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof dialog.showModal !== 'function') return;
-    event.preventDefault();
-    opener = link;
-    const unique = new Map();
-    document.querySelectorAll('[data-gallery]').forEach(candidate => {
-      if (candidate.dataset.gallery === link.dataset.gallery && !unique.has(candidate.href)) unique.set(candidate.href, candidate);
-    });
-    items = [...unique.values()];
-    showImage(items.findIndex(item => item.href === link.href));
-    dialog.showModal();
+chart.querySelectorAll('[data-segment]').forEach(segment => {
+  segment.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'touch') return;
+    hoveredSegment = segment.dataset.segment;
+    highlightSegment();
+  });
+  segment.addEventListener('pointerleave', () => {
+    hoveredSegment = '';
+    highlightSegment();
   });
 });
 
-dialog.querySelector('.close').addEventListener('click', () => dialog.close());
-dialog.querySelector('.previous').addEventListener('click', () => showImage(current - 1));
-dialog.querySelector('.next').addEventListener('click', () => showImage(current + 1));
-dialog.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    event.preventDefault();
-    showImage(current + (event.key === 'ArrowLeft' ? -1 : 1));
-  }
-});
-dialog.addEventListener('click', event => {
-  const bounds = dialog.getBoundingClientRect();
-  if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
-});
-dialog.addEventListener('close', () => opener?.focus());
-
-
-// Inline galleries remain ordinary image links when JavaScript is unavailable.
-document.querySelectorAll('.screenshots').forEach(gallery => {
-  const slides = [...gallery.querySelectorAll('figure')];
-  if (slides.length < 2) return;
-  let active = 0;
-  gallery.classList.add('carousel');
-  gallery.setAttribute('role', 'region');
-  gallery.setAttribute('aria-roledescription', 'carousel');
-  const controls = document.createElement('div');
-  controls.className = 'gallery-controls';
-  const previous = document.createElement('button');
-  previous.type = 'button';
-  previous.textContent = '←';
-  previous.setAttribute('aria-label', 'Previous screenshot');
-  const status = document.createElement('span');
-  status.setAttribute('aria-live', 'polite');
-  status.setAttribute('aria-atomic', 'true');
-  const next = document.createElement('button');
-  next.type = 'button';
-  next.textContent = '→';
-  next.setAttribute('aria-label', 'Next screenshot');
-  controls.append(previous, status, next);
-  gallery.append(controls);
-  function select(index) {
-    active = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
-      const layer = (i - active + slides.length) % slides.length;
-      slide.dataset.layer = String(layer);
-      slide.hidden = layer > 2;
-      slide.inert = layer !== 0;
-      slide.setAttribute('aria-hidden', String(layer !== 0));
-    });
-    status.textContent = `${active + 1} / ${slides.length}`;
-  }
-  previous.addEventListener('click', () => select(active - 1));
-  next.addEventListener('click', () => select(active + 1));
-  gallery.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      select(active + (event.key === 'ArrowLeft' ? -1 : 1));
-    }
+segmentButtons.forEach(button => {
+  const { segment } = button.dataset;
+  button.addEventListener('focus', () => {
+    focusedSegment = segment;
+    hoveredSegment = '';
+    highlightSegment();
   });
-  select(0);
+  button.addEventListener('blur', () => {
+    focusedSegment = '';
+    highlightSegment();
+  });
+  button.addEventListener('click', () => {
+    selectedSegment = selectedSegment === segment ? '' : segment;
+    segmentButtons.forEach(control => {
+      control.setAttribute('aria-pressed', String(control.dataset.segment === selectedSegment));
+    });
+    highlightSegment();
+  });
+  button.hidden = false;
 });

@@ -3,60 +3,207 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Lukáš Duka, software developer and master’s student at Masaryk University. Web applications and software development projects.">
-  <title>Lukáš Duka — Software developer</title>
+  <meta name="description" content="Lukáš Duka, junior full-stack developer and Software Engineering master’s student at Masaryk University in Brno.">
+  <title>Lukáš Duka — Junior full-stack developer</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#projects">Skip to projects</a>
-  <header id="about">
-    <div class="masthead"><nav aria-label="Page navigation"><a href="#about">About</a><a href="#business-title">Client work</a><a href="#fridge-title">SmartFridge</a><a href="#ski-title">SkiLog</a></nav></div>
-    <div class="intro-layout about-intro">
-      <div><p class="intro-label">SOFTWARE DEVELOPER · BRNO</p><h1>Hi, I’m<br><span>Lukáš.</span></h1></div>
-      <div class="intro-note"><h2 class="about-heading">I develop software and web applications.</h2><p>I’m a junior software developer and a master’s student in Software Engineering at Masaryk University in Brno.</p><p>I enjoy taking an application from the initial requirements through implementation to deployment. Below are a few examples of my work.</p><a href="#projects">Explore my projects <span aria-hidden="true">↓</span></a></div>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="identity" href="#about">Lukáš Duka</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/xdukal00">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/lukasduka/">LinkedIn <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
   </header>
-  <main id="projects">
-    <div class="work-heading"><h2>Projects</h2><p>Commercial, personal and university work</p></div>
-    <article class="business" aria-labelledby="business-title">
-      <div class="project-index">01 <span>Commercial project · Private application</span></div>
-      <h2 id="business-title">Business management</h2>
-      <p class="meta">Internal company application <span>TypeScript / Supabase / Vercel</span></p>
-      <div class="project-text"><div><h3>Context</h3><p>A custom web application for a commercial client, bringing client records, projects and financial workflows into one system.</p></div><div><h3>My role</h3><p>I manage the full development lifecycle: translating business requirements into the application architecture, implementing features, testing and deployment. The application includes cost calculations, pricing and invoicing workflows.</p></div></div>
-      <p class="private-note">Private application. Screenshots only; no public access.</p>
-      <div class="screenshots stacked landscape" aria-label="Business application screenshots">
-<figure><a href="assets/business-clients.png" data-gallery="business" data-landscape="true" data-caption="Business application — Client overview"><img src="assets/business-clients.png" alt="Client overview in the internal business application" loading="lazy"></a><figcaption>Client overview</figcaption></figure>
-<figure><a href="assets/business-project.png" data-gallery="business" data-landscape="true" data-caption="Business application — Project workflow and settlement"><img src="assets/business-project.png" alt="Project stages, settlement approval and financial summary" loading="lazy"></a><figcaption>Project workflow and settlement</figcaption></figure>
-<figure><a href="assets/business-pricing.png" data-gallery="business" data-landscape="true" data-caption="Business application — Price list"><img src="assets/business-pricing.png" alt="Versioned price list with grouped items" loading="lazy"></a><figcaption>Price list</figcaption></figure>
-</div></article>
-<article class="fridge" aria-labelledby="fridge-title">
-      <div class="project-index">02 <span>Personal project</span></div><h2 id="fridge-title">SmartFridge</h2>
-      <p class="meta">Shared food inventory <span>Web application</span></p>
-      <div class="project-text"><div><h3>Context</h3><p>Sharing a kitchen means keeping track of more than just what’s in the fridge. I built SmartFridge for a shared student apartment, where groceries belong to different people and can easily be forgotten.</p></div><div><h3>Implementation</h3><p>The app tracks products, ownership and expiry dates across the fridge, freezer and pantry. EAN barcode scanning helps with adding products, while a shopping list keeps the next grocery run organised.</p></div></div>
-      <p><a href="https://myfridge-five.vercel.app" target="_blank" rel="noopener noreferrer">Open SmartFridge ↗</a></p>
-      <div class="screenshots stacked" aria-label="Project screenshots">
-        <figure><a href="assets/smartfridge-inventory.jpg" data-gallery="fridge" data-caption="SmartFridge — inventory"><img src="assets/smartfridge-inventory.jpg" alt="Food inventory with quantities, owners and expiry dates" width="1080" height="2400" fetchpriority="high"></a><figcaption>Inventory</figcaption></figure>
-        <figure><a href="assets/smartfridge-add.jpg" data-gallery="fridge" data-caption="SmartFridge — adding a product"><img src="assets/smartfridge-add.jpg" alt="Form for adding a product or scanning its barcode" width="1080" height="2400" loading="lazy"></a><figcaption>Adding a product</figcaption></figure>
-        <figure><a href="assets/smartfridge-shopping.jpg" data-gallery="fridge" data-caption="SmartFridge — shopping list"><img src="assets/smartfridge-shopping.jpg" alt="Shared shopping list" width="1080" height="2400" loading="lazy"></a><figcaption>Shopping list</figcaption></figure>
+
+  <main>
+    <section class="intro container" id="about" aria-labelledby="headline">
+      <div class="intro-copy">
+        <h1 id="headline">Lukáš Duka</h1>
+        <p class="intro-role">Junior <span>full-stack</span> developer</p>
+        <p class="intro-description">I build web applications with TypeScript and Supabase. I’m a Software Engineering master’s student at Masaryk University in Brno.</p>
+        <div class="intro-actions">
+          <a class="primary-link" href="#projects">View selected work <span aria-hidden="true">↓</span></a>
+          <a class="secondary-link" href="https://github.com/xdukal00">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-    </article>
-    <article class="ski" aria-labelledby="ski-title">
-      <div class="project-index">03 <span>University project</span></div><h2 id="ski-title">SkiLog</h2>
-      <p class="meta">GPS ski tracking <span>Android / Kotlin</span></p>
-      <div class="project-text"><div><h3>Context</h3><p>A day of skiing includes both downhill runs and time spent getting back up the mountain. SkiLog records the activity using GPS and separates those parts automatically.</p></div><div><h3>Implementation</h3><p>I developed the native Android app in Kotlin, including automatic classification of downhill and uphill or lift segments. A route map and per-segment statistics show distance, speed and time alongside an activity overview.</p></div></div>
-      <div class="screenshots stacked" aria-label="Project screenshots">
-        <figure><a href="assets/skilog-overview.jpg" data-gallery="ski" data-caption="SkiLog — activity overview"><img src="assets/skilog-overview.jpg" alt="Skiing activity overview and season statistics" width="1080" height="2400" loading="lazy"></a><figcaption>Activity overview</figcaption></figure>
-        <figure><a href="assets/skilog-detail.jpg" data-gallery="ski" data-caption="SkiLog — route and runs"><img src="assets/skilog-detail.jpg" alt="Recorded route and classified downhill and uphill segments" width="1080" height="2400" loading="lazy"></a><figcaption>Route and runs</figcaption></figure>
+      <div class="intro-preview" aria-hidden="true">
+        <div class="intro-desktop">
+          <img src="assets/business-project.png" alt="" width="1872" height="987" fetchpriority="high">
+        </div>
+        <div class="intro-phone">
+          <img src="assets/smartfridge-inventory.jpg" alt="" width="1080" height="2400">
+        </div>
       </div>
-    </article>
+    </section>
+
+    <section class="work" id="projects" aria-labelledby="work-title" tabindex="-1">
+      <div class="section-heading container">
+        <h2 id="work-title">Selected work</h2>
+        <nav class="project-nav" aria-label="Jump to a project">
+          <a href="#business-title">Business Management</a>
+          <a href="#fridge-title">SmartFridge</a>
+          <a href="#ski-title">SkiLog</a>
+        </nav>
+      </div>
+
+      <article class="project business" aria-labelledby="business-title">
+        <div class="project-layout container">
+          <div class="project-body">
+            <p class="project-meta mono">Private client application</p>
+            <h3 id="business-title">Business Management</h3>
+            <ul class="stack mono" aria-label="Technology stack">
+              <li>TypeScript</li>
+              <li>Supabase</li>
+              <li>Vercel</li>
+            </ul>
+            <div class="project-details">
+              <h4>Overview</h4>
+              <p>Internal web platform built for a commercial client to replace fragmented spreadsheets with a unified workflow for client records, project stages, versioned price lists, and financial settlements.</p>
+              <h4>Engineering focus</h4>
+              <p>Owned the full lifecycle—data modeling in PostgreSQL/Supabase, role-based workflows, automated cost calculations, and production deployment.</p>
+            </div>
+          </div>
+
+          <div class="desktop-showcase" data-screenshot-gallery role="group" aria-label="Business Management screenshots">
+            <figure class="desktop-shot" id="business-clients">
+              <img src="assets/business-clients.png" alt="Client overview in the internal business application" width="1892" height="986" loading="lazy">
+              <figcaption class="mono">Client overview</figcaption>
+            </figure>
+            <figure class="desktop-shot" id="business-project">
+              <img src="assets/business-project.png" alt="Project stages, settlement approval and financial summary" width="1872" height="987" loading="lazy">
+              <figcaption class="mono">Workflow &amp; settlement</figcaption>
+            </figure>
+            <figure class="desktop-shot" id="business-pricing">
+              <img src="assets/business-pricing.png" alt="Versioned price list with grouped items" width="1780" height="976" loading="lazy">
+              <figcaption class="mono">Price list</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="project fridge" aria-labelledby="fridge-title">
+        <div class="project-layout container">
+          <div class="project-body">
+            <p class="project-meta mono">Personal web application</p>
+            <div class="project-heading">
+              <h3 id="fridge-title">SmartFridge</h3>
+              <span class="live mono">Live</span>
+            </div>
+            <ul class="stack mono" aria-label="Project stack">
+              <li>Web App</li>
+              <li>EAN Barcode API</li>
+              <li>Shared Inventory</li>
+            </ul>
+            <p class="project-copy">Shared kitchen inventory built for a student apartment to cut down on forgotten groceries. Tracks item ownership, quantities, and expiration dates across fridge, freezer, and pantry, paired with EAN barcode scanning and a shared shopping list.</p>
+            <a class="text-link" href="https://myfridge-five.vercel.app" target="_blank" rel="noopener noreferrer">Open SmartFridge <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="phone-showcase phone-trio" data-screenshot-gallery role="group" aria-label="SmartFridge screenshots">
+            <figure class="phone-shot" id="fridge-inventory">
+              <img src="assets/smartfridge-inventory.jpg" alt="Food inventory with quantities, owners and expiry dates" width="1080" height="2400" loading="lazy">
+              <figcaption class="mono">Inventory</figcaption>
+            </figure>
+            <figure class="phone-shot" id="fridge-add">
+              <img src="assets/smartfridge-add.jpg" alt="Form for adding a product or scanning its barcode" width="1080" height="2400" loading="lazy">
+              <figcaption class="mono">Add / Barcode scan</figcaption>
+            </figure>
+            <figure class="phone-shot" id="fridge-shopping">
+              <img src="assets/smartfridge-shopping.jpg" alt="Shared shopping list" width="1080" height="2400" loading="lazy">
+              <figcaption class="mono">Shopping list</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="project ski" aria-labelledby="ski-title">
+        <div class="project-layout container">
+          <div class="project-body">
+            <p class="project-meta mono">University project / Android</p>
+            <h3 id="ski-title">SkiLog</h3>
+            <ul class="stack mono" aria-label="Technology stack">
+              <li>Kotlin</li>
+              <li>Android SDK</li>
+              <li>GPS Telemetry</li>
+            </ul>
+            <p class="project-copy">Native Android app that records ski sessions via GPS and automatically separates downhill runs from uphill lift rides. Computes per-run distance, speed, vertical drop, and season totals.</p>
+            <figure class="profile-chart" aria-labelledby="profile-title">
+              <figcaption id="profile-title">
+                <strong>GPS session profile</strong>
+                <span class="mono">Illustrative data</span>
+              </figcaption>
+              <svg viewBox="0 0 440 118" role="img" aria-labelledby="plot-title plot-description">
+                <title id="plot-title">Illustrative elevation and speed during a ski session</title>
+                <desc id="plot-description">Elevation drops and speed rises during a downhill run. During the lift ride, elevation rises and speed remains low.</desc>
+                <path class="plot-grid" d="M1 22H439 M1 60H439 M1 98H439 M219 10V104" fill="none"/>
+                <g class="profile-segment" data-segment="downhill">
+                  <path class="elevation-area" d="M1 22C43 23 67 36 97 48S158 92 219 96V98H1Z"/>
+                  <path class="elevation-line" d="M1 22C43 23 67 36 97 48S158 92 219 96" fill="none"/>
+                  <path class="speed-line" d="M1 90C46 92 61 54 93 47S139 42 167 49S201 75 219 91" fill="none"/>
+                  <rect class="plot-target" x="0" y="0" width="219" height="105"/>
+                </g>
+                <g class="profile-segment" data-segment="uphill">
+                  <path class="elevation-area" d="M219 96C254 96 277 72 308 58S387 16 439 17V98H219Z"/>
+                  <path class="elevation-line" d="M219 96C254 96 277 72 308 58S387 16 439 17" fill="none"/>
+                  <path class="speed-line" d="M219 91C247 94 269 77 310 78H395Q432 78 439 91" fill="none"/>
+                  <rect class="plot-target" x="219" y="0" width="221" height="105"/>
+                </g>
+                <text class="plot-axis" x="439" y="116" text-anchor="end">Time →</text>
+              </svg>
+              <div class="chart-key mono" aria-label="Profile lines">
+                <span>Elevation</span>
+                <span>Speed</span>
+              </div>
+              <div class="segment-key mono">
+                <button type="button" aria-pressed="false" data-segment="downhill" hidden>Downhill run</button>
+                <button type="button" aria-pressed="false" data-segment="uphill" hidden>Lift / uphill</button>
+              </div>
+            </figure>
+          </div>
+
+          <div class="phone-showcase phone-pair" data-screenshot-gallery role="group" aria-label="SkiLog screenshots">
+            <figure class="phone-shot">
+              <img src="assets/skilog-overview.jpg" alt="Skiing activity overview and season statistics" width="1080" height="2400" loading="lazy">
+              <figcaption class="mono">Activity overview</figcaption>
+            </figure>
+            <figure class="phone-shot">
+              <img src="assets/skilog-detail.jpg" alt="Recorded route and classified downhill and uphill segments" width="1080" height="2400" loading="lazy">
+              <figcaption class="mono">Route &amp; runs</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </section>
   </main>
-  <footer><span>Lukáš Duka</span><span>Web applications &amp; software development</span></footer>
-  <dialog class="lightbox" aria-labelledby="image-caption">
-    <div class="lightbox-bar"><p id="image-caption"></p><button type="button" class="close" aria-label="Close screenshot">Close ×</button></div>
-    <div class="lightbox-content"><button class="previous" type="button" aria-label="Previous screenshot">←</button><div class="image-viewport"><img class="enlarged" alt=""></div><button class="next" type="button" aria-label="Next screenshot">→</button></div>
-    <p class="image-count" aria-live="polite"></p>
-  </dialog>
+
+  <footer class="site-footer container">
+    <div>
+      <p><strong>Lukáš Duka</strong><br>Brno, Czech Republic</p>
+      <p>Get in touch on LinkedIn.</p>
+    </div>
+    <nav aria-label="Contact links">
+      <a href="https://github.com/xdukal00">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/lukasduka/">LinkedIn <span aria-hidden="true">↗</span></a>
+    </nav>
+  </footer>
+
+  <template id="gallery-controls">
+    <div class="gallery-stage">
+      <div class="gallery-controls">
+        <button type="button" class="gallery-previous" aria-label="Previous screenshot"></button>
+        <button type="button" class="gallery-next" aria-label="Next screenshot"></button>
+      </div>
+    </div>
+    <span class="gallery-count mono" aria-hidden="true"></span>
+    <span class="gallery-status" role="status" aria-atomic="true"></span>
+  </template>
 </body>
 </html>
